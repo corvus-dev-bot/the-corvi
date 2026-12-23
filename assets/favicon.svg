@@ -1,0 +1,37 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle
+    cx='50'
+    cy='50'
+    r='48'
+    fill='#F6EBD7'
+  /><path
+    d='M50 14C71 14 88 29 88 50C88 68 73 82 50 82C27 82 12 68 12 50C12 29 29 14 50 14Z'
+    fill='#27272A'
+  /><path
+    d='M29 71Q50 80 71 71'
+    fill='none'
+    stroke='#3F3F46'
+    stroke-width='4'
+    stroke-linecap='round'
+  /><g fill='#DE8F0E' opacity='0.25'><ellipse
+      cx='24'
+      cy='64'
+      rx='7'
+      ry='4'
+    /><ellipse cx='76' cy='64' rx='7' ry='4' /></g><ellipse
+    cx='35'
+    cy='52'
+    rx='2.4'
+    ry='3.6'
+    fill='#FAFAF9'
+  /><ellipse cx='65' cy='52' rx='2.4' ry='3.6' fill='#FAFAF9' /><path
+    d='M43 62Q50 58.5 57 62Q55 69 50 71Q45 69 43 62Z'
+    fill='#A1A1AA'
+  /><g
+    fill='none'
+    stroke='#DE8F0E'
+    stroke-width='3.5'
+    stroke-linecap='round'
+    stroke-linejoin='round'
+  ><path d='M39 80 35 90M31 90h8' /><path d='M50 82v9M46 91h8' /><path
+      d='M61 80l4 10M61 90h8'
+    /></g></svg>

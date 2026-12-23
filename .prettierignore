@@ -1,0 +1,10 @@
+# Generated vendor bundle: never hand-format or hand-edit (see README).
+assets/vendor/
+# Installed dependencies, not source.
+node_modules/
+# Prettier has no parser for these tiny config files; keep them tidy by
+# hand (two-space indent, final newline, as .editorconfig says).
+.editorconfig
+.gitattributes
+.gitignore
+.prettierignore

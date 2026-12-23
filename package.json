@@ -1,0 +1,13 @@
+{
+  "name": "the-corvi",
+  "private": true,
+  "description": "Corvus and nine crows, each with a job.",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.2",
+    "prettier": "^3.10.3"
+  }
+}
