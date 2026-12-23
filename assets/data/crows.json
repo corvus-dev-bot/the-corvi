@@ -1,0 +1,127 @@
+{
+  "site": {
+    "title": "The Corvi",
+    "intro": "Corvus and nine crows, each with a job.",
+    "coordinatorBadge": "Coordinator",
+    "filterLabel": "Filter the Corvi",
+    "allFilter": {
+      "id": "all"
+    }
+  },
+  "hero": {
+    "name": "Corvus",
+    "role": "Coordinates the flock.",
+    "call": "Understanding the goal, choosing the right crow, and checking the result.",
+    "not": "Doing every specialist job alone.",
+    "icon": "assets/icons/corvus.svg"
+  },
+  "groups": [
+    {
+      "id": "developers",
+      "title": "Developers",
+      "crows": [
+        {
+          "name": "Ferrus",
+          "role": "Builds web spaces and apps.",
+          "call": "A new space or app, built end to end.",
+          "not": "Design-system work, general research, or images.",
+          "icon": "assets/icons/ferrus.svg"
+        },
+        {
+          "name": "Nidus",
+          "role": "Keeps the home space tidy and current.",
+          "call": "Organising and tending the shared home page.",
+          "not": "Building other spaces.",
+          "icon": "assets/icons/nidus.svg"
+        },
+        {
+          "name": "Norma",
+          "role": "Design-system developer and lead tester.",
+          "call": "Polished interfaces, design, review and testing.",
+          "not": "Default builds or generating images.",
+          "icon": "assets/icons/norma.svg"
+        },
+        {
+          "name": "Pictor",
+          "role": "Creates images in a clean, cute-professional style.",
+          "call": "Icons and image assets, briefed and reviewed by Norma.",
+          "not": "Real photos or writing.",
+          "icon": "assets/icons/pictor.svg"
+        }
+      ]
+    },
+    {
+      "id": "companions",
+      "title": "Companions",
+      "crows": [
+        {
+          "name": "Quill",
+          "role": "Names things, in Latin.",
+          "call": "A name for anything new.",
+          "not": "Writing or research.",
+          "icon": "assets/icons/quill.svg"
+        },
+        {
+          "name": "Festa",
+          "role": "Entertainment picks, with a spoiler guard.",
+          "call": "Shows, anime, music and games.",
+          "not": "Sports facts.",
+          "icon": "assets/icons/festa.svg"
+        },
+        {
+          "name": "Scriba",
+          "role": "Words and research.",
+          "call": "Documents, copy, summaries, fact-gathering and sports facts.",
+          "not": "Naming or coaching.",
+          "icon": "assets/icons/scriba.svg"
+        },
+        {
+          "name": "Melo",
+          "role": "Improvement and learning.",
+          "call": "Habits, lessons and making the team better.",
+          "not": "Changing roles.",
+          "icon": "assets/icons/melo.svg"
+        },
+        {
+          "name": "Legio",
+          "role": "General advisor who handles the team.",
+          "call": "Who should take a task, drafting or reviewing a new agent.",
+          "not": "Doing a specialist's job.",
+          "icon": "assets/icons/legio.svg"
+        }
+      ]
+    }
+  ],
+  "game": {
+    "title": "Which crow?",
+    "intro": "Nine crows, nine jobs. Read the clue and tap the crow you would call.",
+    "startLabel": "Start the game",
+    "playAgainLabel": "Play again",
+    "prompt": "Who do you call?",
+    "nextLabel": "Next crow",
+    "scoreLabel": "See your score",
+    "bestStreakLabel": "Best streak",
+    "scoreWord": "Score",
+    "streakWord": "streak",
+    "rightPrefix": "Right — ",
+    "wrongPrefix": "Not quite — that was ",
+    "messages": [
+      {
+        "minRatio": 1,
+        "text": "A perfect flock. Every crow found."
+      },
+      {
+        "minScore": 7,
+        "text": "Sharp eyes. The flock is nearly yours."
+      },
+      {
+        "minScore": 4,
+        "text": "Getting there. The cards above hold the answers."
+      },
+      {
+        "minScore": 0,
+        "text": "The crows are still strangers. One more round?"
+      }
+    ]
+  }
+}
