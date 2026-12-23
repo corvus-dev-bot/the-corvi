@@ -1,0 +1,57 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist
+        run: |
+          for f in index.html 404.html README.md assets/script.js \
+                   assets/style.css assets/data/crows.json \
+                   assets/vendor/forma.js \
+                   assets/vendor/forma.css assets/favicon.svg; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
+      - name: Local references resolve
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          refs = set()
+          for page in ("index.html", "404.html"):
+              refs.update(re.findall(r'(?:href|src)="([^"#]+)"', open(page).read()))
+          refs.update(re.findall(r'"(assets/[^"]+)"', open("assets/script.js").read()))
+          refs.update(re.findall(r'"(assets/[^"]+)"', open("assets/data/crows.json").read()))
+          missing = [r for r in sorted(refs)
+                     if not r.startswith(("http", "data:", "mailto:"))
+                     and not os.path.exists(r)]
+          print("missing:", missing) if missing else print("all references resolve")
+          sys.exit(1 if missing else 0)
+          PY
+      - name: Generic secret patterns
+        run: |
+          ! grep -RInE '(api[_-]?key|secret|password|token)[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"']{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' \
+            --exclude-dir=.git --exclude=checks.yml . || {
+            echo "possible secret found"; exit 1; }
+      - name: Size budget
+        run: |
+          total=$(du -sb --exclude=.git . | cut -f1)
+          echo "repo bytes: $total"
+          test "$total" -lt 600000 || { echo "over 600 KB budget"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Formatting (Prettier everywhere hand-written)
+        run: |
+          npm ci
+          npm run format:check
+      - name: JavaScript parses
+        run: |
+          node --check assets/script.js
+          node --check assets/vendor/forma.js
