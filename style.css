@@ -42,3 +42,36 @@ h1{font-size:clamp(40px,9vw,64px);line-height:1.02}
   .hero .crow-head{gap:14px}
   .hero .icon-wrap{flex:0 0 60px;width:60px;height:60px}
 }
+
+/* "Which crow?" game. Layout only; tokens and buttons come from Forma. */
+.game-panel{padding:20px}
+.game-body{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.game-text{margin:0;font-size:15px;line-height:1.5}
+.game-muted{color:var(--muted);font-size:14px}
+.game-meta{display:flex;align-items:center;gap:10px}
+.game-clue{margin:0;font-family:var(--heading-face),system-ui,sans-serif;
+  font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.game-option{display:flex;flex-direction:column;align-items:center;gap:8px;
+  min-height:44px;padding:16px 8px 12px;border-radius:16px;cursor:pointer;
+  background:var(--surface);color:inherit;font:inherit;
+  border:1.5px solid var(--line);
+  transition:border-color .2s ease,transform .15s ease,opacity .2s ease}
+.game-option:hover:not(:disabled){border-color:var(--edge)}
+.game-option:active:not(:disabled){transform:scale(.98)}
+.game-option:disabled{cursor:default}
+.game-option.is-right{border-color:#2f9e44;box-shadow:0 0 0 1.5px #2f9e44}
+.game-option.is-wrong{border-color:#d64545;box-shadow:0 0 0 1.5px #d64545;opacity:.75}
+.game-icon{width:64px;height:64px;display:block}
+.game-name{font-family:var(--heading-face),system-ui,sans-serif;
+  font-weight:700;font-size:16px}
+.game-feedback{display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+  min-height:44px}
+.game-score{margin:0;font-family:var(--heading-face),system-ui,sans-serif;
+  font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.game .btn{min-height:44px}
+@media(max-width:400px){
+  .game-panel{padding:16px}
+  .game-icon{width:56px;height:56px}
+  .game-clue{font-size:18px}
+}

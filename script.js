@@ -36,6 +36,116 @@ function startCorvi() {
       ] }));
   }
 
+
+  /* "Which crow?" — match each job to the crow you'd call. */
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+      a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function Game() {
+    var all = DATA.groups.reduce(function (acc, g) { return acc.concat(g.crows); }, []);
+    var phaseState = React.useState("idle"); /* idle | playing | done */
+    var phase = phaseState[0], setPhase = phaseState[1];
+    var deckState = React.useState([]);
+    var deck = deckState[0], setDeck = deckState[1];
+    var roundState = React.useState(0);
+    var round = roundState[0], setRound = roundState[1];
+    var pickedState = React.useState(null);
+    var picked = pickedState[0], setPicked = pickedState[1];
+    var scoreState = React.useState(0);
+    var score = scoreState[0], setScore = scoreState[1];
+    var streakState = React.useState(0);
+    var streak = streakState[0], setStreak = streakState[1];
+    var bestState = React.useState(0);
+    var best = bestState[0], setBest = bestState[1];
+
+    function start() {
+      setDeck(shuffle(all).map(function (crow) {
+        var others = shuffle(all.filter(function (c) { return c.name !== crow.name; })).slice(0, 3);
+        return { crow: crow, options: shuffle(others.concat([crow])) };
+      }));
+      setRound(0); setPicked(null); setScore(0); setStreak(0); setBest(0);
+      setPhase("playing");
+    }
+
+    function pick(c) {
+      if (picked) return;
+      setPicked(c.name);
+      if (c.name === deck[round].crow.name) {
+        setScore(score + 1);
+        setStreak(streak + 1);
+        if (streak + 1 > best) setBest(streak + 1);
+      } else {
+        setStreak(0);
+      }
+    }
+
+    function next() {
+      if (round + 1 >= deck.length) { setPhase("done"); }
+      else { setRound(round + 1); setPicked(null); }
+    }
+
+    var body;
+    if (phase === "idle") {
+      body = h("div", { className: "game-body" },
+        h("p", { className: "game-text" },
+          "Nine crows, nine jobs. Read the clue and tap the crow you would call."),
+        h(F.Button, { onClick: start }, "Start the game"));
+    } else if (phase === "done") {
+      var msg = score === deck.length ? "A perfect flock. Every crow found."
+        : score >= 7 ? "Sharp eyes. The flock is nearly yours."
+        : score >= 4 ? "Getting there. The cards above hold the answers."
+        : "The crows are still strangers. One more round?";
+      body = h("div", { className: "game-body" },
+        h("p", { className: "game-score" }, score + " / " + deck.length),
+        h("p", { className: "game-text" }, msg),
+        h("p", { className: "game-text game-muted" }, "Best streak: " + best),
+        h(F.Button, { onClick: start }, "Play again"));
+    } else {
+      var turn = deck[round];
+      var right = picked === turn.crow.name;
+      body = h("div", { className: "game-body" },
+        h("div", { className: "game-meta" },
+          h(F.Badge, null, (round + 1) + " / " + deck.length),
+          h("span", { className: "game-muted" },
+            "Score " + score + (streak > 1 ? " \u00b7 streak " + streak : ""))),
+        h("p", { className: "game-clue" }, "\u201c" + turn.crow.call + "\u201d"),
+        h("p", { className: "game-text game-muted" }, "Who do you call?"),
+        h("div", { className: "game-grid" },
+          turn.options.map(function (c) {
+            var cls = "game-option";
+            if (picked && c.name === turn.crow.name) cls += " is-right";
+            else if (picked === c.name) cls += " is-wrong";
+            return h("button", {
+              key: c.name, type: "button", className: cls,
+              disabled: !!picked,
+              "aria-label": c.name,
+              onClick: function () { pick(c); }
+            },
+              h("span", { className: "game-icon",
+                dangerouslySetInnerHTML: { __html: c.svg } }),
+              h("span", { className: "game-name" }, c.name));
+          })),
+        h("div", { className: "game-feedback", "aria-live": "polite" },
+          picked ? h("p", { className: "game-text" },
+            right ? "Right \u2014 " + turn.crow.name + ". " + turn.crow.role
+                  : "Not quite \u2014 that was " + turn.crow.name + ". " + turn.crow.role)
+            : null,
+          picked ? h(F.Button, { onClick: next },
+            round + 1 >= deck.length ? "See your score" : "Next crow") : null));
+    }
+
+    return h("section", { className: "group game", "aria-labelledby": "h-game" },
+      h("div", { className: "group-head" },
+        h("h2", { id: "h-game" }, "Which crow?")),
+      h("article", { className: "panel game-panel" }, body));
+  }
+
   function App() {
     var appearanceState = React.useState(function () { return F.load(KEY); });
     var appearance = appearanceState[0], setAppearance = appearanceState[1];
@@ -90,7 +200,8 @@ function startCorvi() {
             h(F.Badge, null, String(g.crows.length))),
           h("div", { className: "cards" },
             g.crows.map(function (c) { return h(CrowCard, { key: c.name, crow: c }); })));
-      }));
+      }),
+      h(Game));
   }
 
   F.createRoot(document.getElementById("root")).render(h(App));
