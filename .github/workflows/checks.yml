@@ -29,7 +29,7 @@ jobs:
           refs.update(re.findall(r'"(assets/[^"]+)"', open("assets/data/crows.json").read()))
           missing = [r for r in sorted(refs)
                      if not r.startswith(("http", "data:", "mailto:"))
-                     and not os.exists(r)]
+                     and not os.path.exists(r)]
           print("missing:", missing) if missing else print("all references resolve")
           sys.exit(1 if missing else 0)
           PY
