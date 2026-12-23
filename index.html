@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  The Corvi page shell (hand-written). This file only sets up the page and
+  loads things in the right order; the visible content is built by
+  assets/script.js from assets/data/crows.json into the #root div below.
+  To change words or crows, edit the JSON, not this file.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -23,9 +29,12 @@
       /* Apply the saved appearance before first paint so there is no theme flash. */
       Forma.apply(Forma.load("the-corvi.appearance"));
     </script>
+    <!-- Page behaviour last: it needs window.Forma from the vendor script. -->
     <script src="assets/script.js"></script>
   </head>
   <body>
+    <!-- Filled by assets/script.js from assets/data/crows.json.
+         Keep this id: the script looks the element up by it. -->
     <div id="root"></div>
     <noscript
       ><p style="padding: 40px 20px">

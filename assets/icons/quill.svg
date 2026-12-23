@@ -1,13 +1,51 @@
-<svg class="crow-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Quill">
+<svg
+  class="crow-icon"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+  role="img"
+  aria-label="Quill"
+>
 <title>Quill</title>
-<circle cx="50" cy="50" r="48" fill="#EFE8D9"/>
-<path d="M8 2C20 14 28 34 31 58C20 50 10 32 7 12C6 7 6.5 4 8 2Z" fill="#FAFAF9" stroke="#D4D4D8" stroke-width="2" stroke-linejoin="round"/><path d="M8 2C13 7 17 13 20 20L11 24C9 16 8 8 8 2Z" fill="#C9930A"/><path d="M10 8C16 22 22 38 27 52" fill="none" stroke="#C9930A" stroke-width="3" stroke-linecap="round"/>
-<path d="M50 16C71 16 88 31 88 52C88 72 72 86 50 86C28 86 12 72 12 52C12 31 29 16 50 16Z" fill="#27272A"/>
-<path d="M29 75Q50 84 71 75" fill="none" stroke="#3F3F46" stroke-width="4" stroke-linecap="round"/>
-<g fill="#C9930A" opacity="0.22"><ellipse cx="24" cy="68" rx="7" ry="4"/><ellipse cx="76" cy="68" rx="7" ry="4"/></g>
-<ellipse cx="34" cy="55.5" rx="3" ry="4.5" fill="#FAFAF9"/>
-<ellipse cx="66" cy="55.5" rx="3" ry="4.5" fill="#FAFAF9"/>
-<g fill="#27272A"><circle cx="32.9" cy="53.8" r="0.75"/><circle cx="64.9" cy="53.8" r="0.75"/></g>
-<path d="M43 66Q50 62.5 57 66Q55 73 50 75Q45 73 43 66Z" fill="#A1A1AA"/>
+<circle cx="50" cy="50" r="48" fill="#EFE8D9" />
+<path
+    d="M8 2C20 14 28 34 31 58C20 50 10 32 7 12C6 7 6.5 4 8 2Z"
+    fill="#FAFAF9"
+    stroke="#D4D4D8"
+    stroke-width="2"
+    stroke-linejoin="round"
+  /><path d="M8 2C13 7 17 13 20 20L11 24C9 16 8 8 8 2Z" fill="#C9930A" /><path
+    d="M10 8C16 22 22 38 27 52"
+    fill="none"
+    stroke="#C9930A"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+<path
+    d="M50 16C71 16 88 31 88 52C88 72 72 86 50 86C28 86 12 72 12 52C12 31 29 16 50 16Z"
+    fill="#27272A"
+  />
+<path
+    d="M29 75Q50 84 71 75"
+    fill="none"
+    stroke="#3F3F46"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+<g fill="#C9930A" opacity="0.22"><ellipse
+      cx="24"
+      cy="68"
+      rx="7"
+      ry="4"
+    /><ellipse cx="76" cy="68" rx="7" ry="4" /></g>
+<ellipse cx="34" cy="55.5" rx="3" ry="4.5" fill="#FAFAF9" />
+<ellipse cx="66" cy="55.5" rx="3" ry="4.5" fill="#FAFAF9" />
+<g fill="#27272A"><circle cx="32.9" cy="53.8" r="0.75" /><circle
+      cx="64.9"
+      cy="53.8"
+      r="0.75"
+    /></g>
+<path d="M43 66Q50 62.5 57 66Q55 73 50 75Q45 73 43 66Z" fill="#A1A1AA" />
 
 </svg>

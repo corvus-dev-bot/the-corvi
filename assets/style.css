@@ -1,7 +1,18 @@
-/* The Corvi page layout. Tokens, components, type and motion come from
-   assets/vendor/forma.css, loaded before this file so these rules win. */
-/* Page layout only. Components, tokens, type and motion come from the
-   Forma kit CSS above. */
+/*
+ * The Corvi page layout (hand-written, safe to edit).
+ *
+ * Colours, type, spacing tokens and component styles come from
+ * assets/vendor/forma.css, which index.html loads before this file so
+ * these page rules win where they overlap. Change colours via the Forma
+ * tokens (var(--...)) rather than new hex values, so dark mode follows.
+ *
+ * Sections, in order: base, header and theme toggle, group filter, crow
+ * groups and cards, hero card, "Which crow?" game. Small-screen tweaks
+ * sit inside the hero and game sections, next to the rules they adjust.
+ * Touch targets are kept at least 44px tall for thumbs on phones.
+ */
+
+/* --- Base --------------------------------------------------------------- */
 :root[data-effective-mode="light"] {
   color-scheme: light;
 }
@@ -29,6 +40,7 @@ main {
     color 0.25s ease,
     border-color 0.25s ease;
 }
+/* --- Header and theme toggle -------------------------------------------- */
 .page-head {
   display: flex;
   align-items: center;
@@ -57,6 +69,7 @@ h1 {
   min-width: 52px;
   justify-content: center;
 }
+/* --- Group filter -------------------------------------------------------- */
 .segments {
   max-width: 420px;
   margin: 32px 0 8px;
@@ -64,6 +77,7 @@ h1 {
 .segments button {
   min-height: 44px;
 }
+/* --- Crow groups and cards ---------------------------------------------- */
 .group {
   margin-top: 36px;
 }
@@ -132,6 +146,7 @@ h1 {
 .crow-card .forma-accordion > div > button {
   min-height: 44px;
 }
+/* --- Hero card (the coordinator, larger than the rest) ------------------- */
 .hero {
   margin-top: 28px;
   padding: 12px 20px 8px;
@@ -152,6 +167,7 @@ h1 {
   font-size: 15px;
 }
 @media (max-width: 400px) {
+  /* Small screens: shrink the hero so it fits a 360px phone. */
   .hero {
     padding: 8px 16px 4px;
   }
@@ -165,7 +181,7 @@ h1 {
   }
 }
 
-/* "Which crow?" game. Layout only; tokens and buttons come from Forma. */
+/* --- "Which crow?" game -------------------------------------------------- */
 .game-panel {
   padding: 20px;
 }

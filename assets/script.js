@@ -1,13 +1,33 @@
-/* The Corvi page behaviour: cards, filter, dark toggle, and the
-   "Which crow?" game. Crow and copy data lives in assets/data/crows.json.
-   Components and appearance come from assets/vendor/forma.js
-   (window.Forma), loaded before this file. */
+/**
+ * @fileoverview Page behaviour for The Corvi: crow cards, group filter,
+ * dark-mode toggle, and the "Which crow?" game.
+ *
+ * Pairs with index.html, which provides the #root element this file fills
+ * and loads assets/vendor/forma.js first (components and appearance, as
+ * window.Forma). All words and crow data come from assets/data/crows.json,
+ * fetched at runtime, so content edits never touch this file. To change
+ * what the page says, edit the JSON; to change how it behaves, edit here.
+ * Hand-written: safe to edit. Const by default; let only when reassigned.
+ */
 const Forma = window.Forma;
 const React = Forma.React;
 const h = Forma.h;
 const APPEARANCE_KEY = "the-corvi.appearance";
 const DATA_URL = "assets/data/crows.json";
 
+// ---------------------------------------------------------------------------
+// Crow cards
+// ---------------------------------------------------------------------------
+
+/**
+ * Renders one crow as a card with expandable "Call for" / "Not for" detail.
+ * @param {Object} props - Component props.
+ * @param {Object} props.crow - Crow entry from crows.json (name, role,
+ *   call, not, icon); see the field table in README.md.
+ * @param {boolean} [props.hero=false] - Larger styling for the coordinator.
+ * @param {string} [props.badge] - Optional badge text beside the name.
+ * @returns {Object} React element for the card.
+ */
 const CrowCard = ({ crow, hero = false, badge }) =>
   h(
     "article",
@@ -45,7 +65,16 @@ const CrowCard = ({ crow, hero = false, badge }) =>
     }),
   );
 
-/* Fisher-Yates on a copy, so the source list is never mutated. */
+// ---------------------------------------------------------------------------
+// "Which crow?" game
+// ---------------------------------------------------------------------------
+
+/**
+ * Shuffles a copy of a list (Fisher-Yates); the source is never mutated,
+ * so the crow order on the page stays stable while the game randomises.
+ * @param {Array} items - List to shuffle.
+ * @returns {Array} New list with the same items in random order.
+ */
 const shuffle = (items) => {
   const shuffled = items.slice();
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -57,6 +86,14 @@ const shuffle = (items) => {
   return shuffled;
 };
 
+/**
+ * The guessing game: each round shows one crow's "call for" clue and four
+ * crow options; picking reveals the answer and updates score and streak.
+ * All game words come from data.game in crows.json.
+ * @param {Object} props - Component props.
+ * @param {Object} props.data - Whole parsed crows.json document.
+ * @returns {Object} React element for the game section.
+ */
 const Game = ({ data }) => {
   const copy = data.game;
   const allCrows = data.groups.flatMap((group) => group.crows);
@@ -221,6 +258,18 @@ const Game = ({ data }) => {
   );
 };
 
+// ---------------------------------------------------------------------------
+// Page assembly: header, theme toggle, filter, groups, game
+// ---------------------------------------------------------------------------
+
+/**
+ * The whole page once data has loaded. Owns two pieces of state: the
+ * appearance (light/dark/system, persisted to localStorage) and which
+ * group filter is selected.
+ * @param {Object} props - Component props.
+ * @param {Object} props.data - Whole parsed crows.json document.
+ * @returns {Object} React element for the page.
+ */
 const App = ({ data }) => {
   const [appearance, setAppearance] = React.useState(() =>
     Forma.load(APPEARANCE_KEY),
@@ -322,6 +371,16 @@ const App = ({ data }) => {
   );
 };
 
+/**
+ * Full-page message used while data loads and if loading fails, so the
+ * visitor never sees a blank page.
+ * @param {Object} props - Component props.
+ * @param {string} props.title - Heading text.
+ * @param {string} props.message - Explanation under the heading.
+ * @param {string} [props.actionLabel] - Button label; omit for no button.
+ * @param {Function} [props.onAction] - Called when the button is clicked.
+ * @returns {Object} React element for the status page.
+ */
 const StatusPage = ({ title, message, actionLabel, onAction }) =>
   h(
     "main",
@@ -337,16 +396,25 @@ const StatusPage = ({ title, message, actionLabel, onAction }) =>
       : null,
   );
 
-/* Created lazily on first load: this script runs from <head>, before
-   #root exists in the DOM. */
+// ---------------------------------------------------------------------------
+// Startup: fetch the JSON data, then render
+// ---------------------------------------------------------------------------
+
+/* The React root is created lazily on first use because this script runs
+   from <head>, before the #root element exists in the DOM. */
 let root = null;
 const getRoot = () => {
   if (!root) root = Forma.createRoot(document.getElementById("root"));
   return root;
 };
 
-/* Data is fetched as JSON so content edits never touch behaviour code.
-   This needs the page served over HTTP(S), as on GitHub Pages. */
+/**
+ * Fetches crows.json and renders the page, showing a loading message
+ * first and a retry button if the fetch fails. Fetching JSON needs the
+ * page served over HTTP(S), as on GitHub Pages; opening index.html as a
+ * file will land on the retry message. Safe to call again to retry.
+ * @returns {Promise<void>} Resolves once loading or the error is shown.
+ */
 const loadData = async () => {
   getRoot().render(
     h(StatusPage, {
